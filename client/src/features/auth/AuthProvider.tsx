@@ -50,9 +50,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await logoutRequest();
     } finally {
-      // Forget everything cached for the previous user.
-      queryClient.clear();
+      // Mark the user as logged out, then drop every other cached screen's data.
       queryClient.setQueryData(ME_KEY, null);
+      queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== ME_KEY[0] });
     }
   };
 
