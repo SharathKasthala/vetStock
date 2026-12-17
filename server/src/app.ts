@@ -6,6 +6,8 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 import { healthRouter } from './modules/health/health.routes';
 import { authRouter } from './modules/auth/auth.routes';
 import { usersRouter } from './modules/users/users.routes';
+import { mastersRouter } from './modules/masters/masters.routes';
+import { medicinesRouter } from './modules/medicines/medicines.routes';
 
 export function createApp() {
   const app = express();
@@ -20,7 +22,8 @@ export function createApp() {
   api.use('/health', healthRouter);
   api.use('/auth', authRouter);
   api.use('/users', usersRouter);
-  // api.use('/medicines', medicinesRouter); // Module: medicines
+  api.use('/masters', mastersRouter);
+  api.use('/medicines', medicinesRouter);
   app.use('/api', api);
 
   app.use('/api', notFoundHandler);

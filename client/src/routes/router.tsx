@@ -1,9 +1,11 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { LoginPage } from '@/features/auth/LoginPage';
+import { MedicinesListPage } from '@/features/medicines/MedicinesListPage';
+import { MedicineFormPage } from '@/features/medicines/MedicineFormPage';
 import { ComingSoonPage } from '@/features/system/ComingSoonPage';
 import { SystemStatusPage } from '@/features/system/SystemStatusPage';
-import { ProtectedRoute } from '@/routes/ProtectedRoute';  
+import { ProtectedRoute } from './ProtectedRoute';
 
 /**
  * Page routes. Each module replaces its ComingSoonPage when it is built.
@@ -25,6 +27,7 @@ export const router = createBrowserRouter([
           { path: '/billing', element: <ComingSoonPage title="Billing" /> },
           { path: '/payments', element: <ComingSoonPage title="Payments" /> },
           { path: '/inventory', element: <ComingSoonPage title="Inventory" /> },
+          { path: '/medicines', element: <MedicinesListPage /> },
           { path: '/customers', element: <ComingSoonPage title="Customers" /> },
 
           // Owner only
@@ -32,7 +35,8 @@ export const router = createBrowserRouter([
             element: <ProtectedRoute roles={['owner']} />,
             children: [
               { path: '/purchases', element: <ComingSoonPage title="Purchases" /> },
-              { path: '/medicines', element: <ComingSoonPage title="Medicines" /> },
+              { path: '/medicines/new', element: <MedicineFormPage /> },
+              { path: '/medicines/:id/edit', element: <MedicineFormPage /> },
               { path: '/suppliers', element: <ComingSoonPage title="Suppliers" /> },
               { path: '/users', element: <ComingSoonPage title="Users" /> },
               { path: '/settings', element: <ComingSoonPage title="Settings" /> },

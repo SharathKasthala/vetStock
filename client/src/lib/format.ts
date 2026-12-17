@@ -24,3 +24,13 @@ export function formatDate(value: string | Date | null | undefined): string {
   if (!value) return '—';
   return dateFmt.format(typeof value === 'string' ? new Date(value) : value);
 }
+
+
+/**
+ * Quantity for display: drops trailing zeros and groups digits Indian-style.
+ * "1240.000" -> "1,240"   "2.500" -> "2.5"
+ */
+export function formatQty(value: string | number | null | undefined): string {
+  if (value === null || value === undefined || value === '') return '—';
+  return new Intl.NumberFormat('en-IN', { maximumFractionDigits: 3 }).format(Number(value));
+}
