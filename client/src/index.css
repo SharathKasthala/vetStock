@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+
+/* Brand colours from the VetStock design. Use as bg-brand, text-ink-muted, etc. */
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --color-brand: #0f6b5c;
+  --color-brand-dark: #0a4f44;
+  --color-brand-tint: #e6f2ef;
+
+  --color-sidebar: #12211e;
+  --color-sidebar-active: #23403a;
+  --color-sidebar-text: #c3d2cd;
+  --color-sidebar-label: #7f9690;
+
+  --color-page: #f4f6f5;
+  --color-line: #e2e8e5;
+  --color-ink: #16201d;
+  --color-ink-muted: #56655f;
+
+  --color-ok-bg: #e3f3ec;
+  --color-ok: #0b6b45;
+  --color-warn-bg: #fdf1dc;
+  --color-warn: #8a4b06;
+  --color-danger-bg: #fde8e7;
+  --color-danger: #a3221a;
+}
+
+body {
+  @apply bg-page text-ink font-sans antialiased;
+}
