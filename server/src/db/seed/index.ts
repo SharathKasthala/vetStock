@@ -301,31 +301,36 @@ await db.transaction(async (tx) => {
     }
   }
 
-  // ---- Suppliers ----
+    // ---- Suppliers (phones are sample numbers; each must be unique) ----
   await tx.insert(suppliers).values([
     {
+      code: 'SUP-0001',
       name: 'Sample Vet Distributors',
-      phone: '[PHONE]',
-      gstin: null,
+      phone: '9100000001',
+      address: '[ADDRESS]',
       stateCode: '33',
+      creditDays: 30,
       createdBy: owner.id,
     },
     {
+      code: 'SUP-0002',
       name: 'Sample Agro Minerals',
-      phone: '[PHONE]',
-      gstin: null,
+      phone: '9100000002',
+      address: '[ADDRESS]',
       stateCode: '33',
+      creditDays: 15,
       createdBy: owner.id,
     },
   ]);
 
-  // ---- Customers ----
+    // ---- Customers (phones are sample numbers; each must be unique) ----
   await tx.insert(customers).values([
     {
       code: 'CUST-0001',
       name: 'Sample Wholesale Agency',
       type: 'wholesale',
-      phone: '[PHONE]',
+      phone: '9000000001',
+      address: '[ADDRESS]',
       stateCode: '33',
       drugLicenceNo: '[DL NO.]',
       creditLimit: '100000.00',
@@ -335,7 +340,8 @@ await db.transaction(async (tx) => {
       code: 'CUST-0002',
       name: 'Sample Dairy Farm',
       type: 'wholesale',
-      phone: '[PHONE]',
+      phone: '9000000002',
+      address: '[ADDRESS]',
       stateCode: '33',
       creditLimit: '50000.00',
       createdBy: owner.id,
@@ -344,7 +350,8 @@ await db.transaction(async (tx) => {
       code: 'CUST-0003',
       name: 'Sample Retail Customer',
       type: 'retail',
-      phone: '[PHONE]',
+      phone: '9000000003',
+      address: '[VILLAGE]',
       stateCode: '33',
       createdBy: owner.id,
     },

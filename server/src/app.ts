@@ -8,6 +8,10 @@ import { authRouter } from './modules/auth/auth.routes';
 import { usersRouter } from './modules/users/users.routes';
 import { mastersRouter } from './modules/masters/masters.routes';
 import { medicinesRouter } from './modules/medicines/medicines.routes';
+import { customersRouter } from './modules/customers/customers.routes';
+import { suppliersRouter } from './modules/suppliers/suppliers.routes';
+import { purchasesRouter } from './modules/purchases/purchases.routes';
+import { inventoryRouter } from './modules/inventory/inventory.routes';
 
 export function createApp() {
   const app = express();
@@ -24,6 +28,10 @@ export function createApp() {
   api.use('/users', usersRouter);
   api.use('/masters', mastersRouter);
   api.use('/medicines', medicinesRouter);
+  api.use('/customers', customersRouter);
+  api.use('/suppliers', suppliersRouter);
+  api.use('/purchases', purchasesRouter);
+  api.use('/inventory', inventoryRouter);
   app.use('/api', api);
 
   app.use('/api', notFoundHandler);
